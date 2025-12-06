@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DX Partner - Future Trust | 次世代のビジネスパートナー</title>
+    <meta name="description" content="未来を実装する。地域の中小企業・個人事業主のための、先進的かつ伴走型DXパートナー。">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@300;500;700&display=swap"
+        rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'tech-black': '#050505',
+                        'tech-navy': '#0B1120',
+                        'neon-blue': '#3B82F6',
+                        'cyber-gold': '#F59E0B',
+                        'glass-white': 'rgba(255, 255, 255, 0.05)',
+                    },
+                    fontFamily: {
+                        'orbitron': ['Orbitron', 'sans-serif'],
+                        'rajdhani': ['Rajdhani', 'sans-serif'],
+                        'noto': ['Noto Sans JP', 'sans-serif'],
+                    },
+                    backgroundImage: {
+                        'grid-pattern': "linear-gradient(to right, #1e293b 1px, transparent 1px), linear-gradient(to bottom, #1e293b 1px, transparent 1px)",
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #050505;
+            color: #F1F5F9;
+            font-family: 'Noto Sans JP', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* 背景グリッドアニメーション */
+        .bg-grid {
+            background-size: 40px 40px;
+            mask-image: linear-gradient(to bottom, transparent, 10%, black, 90%, transparent);
+            animation: gridMove 20s linear infinite;
+        }
+
+        @keyframes gridMove {
+            0% {
+                transform: translateY(0);
+            }
+
+            100% {
+                transform: translateY(40px);
+            }
+        }
+
+        /* グラスモーフィズム */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        /* ネオンテキスト */
+        .text-glow {
+            text-shadow: 0 0 10px rgba(59, 130, 246, 0.5), 0 0 20px rgba(59, 130, 246, 0.3);
+        }
+
+        .text-glow-gold {
+            text-shadow: 0 0 10px rgba(245, 158, 11, 0.5), 0 0 20px rgba(245, 158, 11, 0.3);
+        }
+
+        /* スクロールアニメーション用クラス */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* 画像のクリッピングと装飾 */
+        .profile-clip {
+            clip-path: polygon(10% 0, 100% 0, 100% 90%, 90% 100%, 0 100%, 0 10%);
+        }
+
+        /* ストロークテキスト */
+        .text-stroke {
+            -webkit-text-stroke: 1px rgba(255, 255, 255, 0.2);
+            color: transparent;
+        }
+    </style>
+</head>
+
+<body class="antialiased selection:bg-neon-blue selection:text-white">
+
+    <!-- 背景要素 -->
+    <div class="fixed inset-0 z-[-1]" id="hero-background">
+        <div class="absolute inset-0 bg-tech-black opacity-50"></div> <!-- Vantaの上に重ねる暗幕 -->
+        <div class="absolute inset-0 bg-grid-pattern bg-grid opacity-20 pointer-events-none"></div>
+        <div
+            class="absolute top-0 right-0 w-1/2 h-1/2 bg-neon-blue opacity-10 blur-[120px] rounded-full pointer-events-none">
+        </div>
+        <div
+            class="absolute bottom-0 left-0 w-1/2 h-1/2 bg-cyber-gold opacity-5 blur-[120px] rounded-full pointer-events-none">
+        </div>
+    </div>
+
+    <!-- ナビゲーション -->
+    <header class="fixed top-0 w-full z-50 glass-panel border-b-0 border-b-white/5">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center">
+                <img src="logo.png" alt="GROW UP NEXT" class="h-10 w-auto">
+            </div>
+            <nav class="hidden md:flex space-x-8">
+                <a href="#mission"
+                    class="text-sm font-rajdhani font-medium tracking-widest hover:text-neon-blue transition-colors">MISSION</a>
+                <a href="#services"
+                    class="text-sm font-rajdhani font-medium tracking-widest hover:text-neon-blue transition-colors">SERVICES</a>
+                <a href="#contact"
+                    class="text-sm font-rajdhani font-medium tracking-widest hover:text-neon-blue transition-colors">CONTACT</a>
+            </nav>
+            <a href="#contact"
+                class="hidden md:inline-flex items-center justify-center px-6 py-2 text-sm font-bold font-rajdhani text-tech-black bg-white hover:bg-neon-blue hover:text-white transition-all duration-300 clip-path-button">
+                START PROJECT
+            </a>
+        </div>
+    </header>
+
+    <!-- ヒーローセクション -->
+    <section class="relative min-h-screen flex items-center pt-20 overflow-hidden">
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="flex flex-col items-center text-center max-w-5xl mx-auto">
+                <!-- テキスト -->
+                <div class="space-y-10">
+                    <div
+                        class="inline-block px-4 py-1 border border-neon-blue/30 rounded-full bg-neon-blue/10 backdrop-blur-sm reveal">
+                        <span class="text-neon-blue font-rajdhani font-bold tracking-widest text-sm">NEXT GEN
+                            CONSULTING</span>
+                    </div>
+
+                    <h1 class="text-5xl md:text-7xl lg:text-8xl font-orbitron font-black leading-tight reveal"
+                        style="transition-delay: 0.1s;">
+                        FUTURE <br>
+                        <span class="text-stroke">TRUST</span> <br>
+                        <span
+                            class="text-transparent bg-clip-text bg-gradient-to-r from-neon-blue to-cyan-400 text-glow">PARTNER</span>
+                    </h1>
+
+                    <p class="text-lg md:text-xl text-slate-400 font-light leading-relaxed max-w-3xl mx-auto reveal"
+                        style="transition-delay: 0.2s;">
+                        そのIT導入は、本当に「利益」になっていますか？<br>
+                        大手にはできない距離感で、あなたの会社の「成果」にとことんこだわる。<br>
+                        <span class="text-white font-medium">地域密着・伴走型DXパートナー。</span>
+                    </p>
+
+                    <div class="flex flex-wrap justify-center gap-6 pt-8 reveal" style="transition-delay: 0.3s;">
+                        <a href="#contact"
+                            class="group relative px-8 py-4 bg-neon-blue text-white font-rajdhani font-bold tracking-wider overflow-hidden">
+                            <span class="relative z-10">FREE CONSULTATION</span>
+                            <div
+                                class="absolute inset-0 bg-white transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-300">
+                            </div>
+                            <span
+                                class="absolute inset-0 z-10 flex items-center justify-center text-tech-black opacity-0 group-hover:opacity-100 transition-opacity duration-300">FREE
+                                CONSULTATION</span>
+                        </a>
+                        <a href="#mission"
+                            class="px-8 py-4 border border-white/20 text-white font-rajdhani font-bold tracking-wider hover:bg-white/5 transition-colors">
+                            VIEW MISSION
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- スクロールダウン -->
+        <div
+            class="absolute bottom-10 left-6 flex items-center gap-4 text-white/40 font-rajdhani text-sm tracking-widest transform -rotate-90 origin-left">
+            <span>SCROLL DOWN</span>
+            <div class="w-12 h-[1px] bg-white/40"></div>
+        </div>
+    </section>
+
+    <!-- 統計/信頼セクション -->
+    <section class="py-20 border-y border-white/5 bg-tech-navy/50 backdrop-blur-sm">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                <div class="reveal">
+                    <div class="text-4xl md:text-5xl font-orbitron font-bold text-white mb-2">100<span
+                            class="text-neon-blue text-2xl">%</span></div>
+                    <div class="text-xs font-rajdhani tracking-widest text-slate-400">CLIENT SATISFACTION</div>
+                </div>
+                <div class="reveal" style="transition-delay: 0.1s;">
+                    <div class="text-4xl md:text-5xl font-orbitron font-bold text-white mb-2">0<span
+                            class="text-neon-blue text-2xl">JPY</span></div>
+                    <div class="text-xs font-rajdhani tracking-widest text-slate-400">WASTED COST</div>
+                </div>
+                <div class="reveal" style="transition-delay: 0.2s;">
+                    <div class="text-4xl md:text-5xl font-orbitron font-bold text-white mb-2">24<span
+                            class="text-neon-blue text-2xl">/7</span></div>
+                    <div class="text-xs font-rajdhani tracking-widest text-slate-400">SUPPORT SYSTEM</div>
+                </div>
+                <div class="reveal" style="transition-delay: 0.3s;">
+                    <div class="text-4xl md:text-5xl font-orbitron font-bold text-white mb-2">∞</div>
+                    <div class="text-xs font-rajdhani tracking-widest text-slate-400">POSSIBILITIES</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 共感セクション (Pain) -->
+    <section id="mission" class="py-32 relative">
+        <div class="container mx-auto px-6 max-w-6xl">
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <div class="reveal">
+                    <h2 class="text-sm font-rajdhani font-bold text-cyber-gold tracking-widest mb-4">THE CHALLENGE</h2>
+                    <h3 class="text-3xl md:text-5xl font-bold leading-tight mb-8">
+                        「変えなきゃ」と<br>
+                        分かっているけれど、<br>
+                        <span
+                            class="text-transparent bg-clip-text bg-gradient-to-r from-white to-slate-500">立ち止まっていませんか？</span>
+                    </h3>
+                    <div class="space-y-6">
+                        <div
+                            class="flex items-start gap-4 p-4 glass-panel rounded-lg hover:bg-white/5 transition-colors">
+                            <div class="w-2 h-2 mt-2 rounded-full bg-neon-blue shadow-[0_0_10px_#3B82F6]"></div>
+                            <p class="text-slate-300 leading-relaxed">DXやAI、ニュースで見るたびに焦りを感じるが、何から手をつければいいか分からない。</p>
+                        </div>
+                        <div
+                            class="flex items-start gap-4 p-4 glass-panel rounded-lg hover:bg-white/5 transition-colors">
+                            <div class="w-2 h-2 mt-2 rounded-full bg-red-500 shadow-[0_0_10px_#EF4444]"></div>
+                            <p class="text-slate-300 leading-relaxed">過去に高額なシステムを入れたが、結局誰も使いこなせず放置されている。</p>
+                        </div>
+                        <div
+                            class="flex items-start gap-4 p-4 glass-panel rounded-lg hover:bg-white/5 transition-colors">
+                            <div class="w-2 h-2 mt-2 rounded-full bg-cyber-gold shadow-[0_0_10px_#F59E0B]"></div>
+                            <p class="text-slate-300 leading-relaxed">ChatGPTを使ってみたものの、「で、これがどう仕事に役立つんだ？」とピンとこない。</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative reveal" style="transition-delay: 0.2s;">
+                    <div class="absolute inset-0 bg-gradient-to-t from-tech-black via-transparent to-transparent z-10">
+                    </div>
+                    <img src="ui_dashboard.png" alt="Dashboard UI"
+                        class="w-full rounded-lg opacity-80 border border-white/10 shadow-2xl">
+                    <div class="absolute -bottom-10 -right-10 w-40 h-40 bg-neon-blue/20 blur-[50px] rounded-full"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 信念セクション (Belief) -->
+    <section class="py-32 bg-tech-navy relative overflow-hidden">
+        <!-- 背景文字 -->
+        <div
+            class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-[20vw] font-orbitron font-black text-white/5 whitespace-nowrap pointer-events-none select-none">
+            NO MORE WASTE
+        </div>
+
+        <div class="container mx-auto px-6 relative z-10 max-w-4xl text-center">
+            <div class="reveal">
+                <h2 class="text-4xl md:text-6xl font-bold mb-8">
+                    中小企業に、<br>
+                    <span class="text-neon-blue text-glow">高額なシステム</span>は必要ない。
+                </h2>
+                <p class="text-xl text-slate-300 leading-loose mb-12">
+                    「DXにはお金がかかる」と諦めていませんか？ それは誤解です。<br>
+                    私は、不必要な高額ソフトを売りつけることは絶対にしません。<br>
+                    推奨するのは、<strong class="text-white">Google Workspace</strong>や<strong
+                        class="text-white">Gemini</strong>など、世界標準のツールです。
+                </p>
+                <div class="inline-block p-[1px] bg-gradient-to-r from-neon-blue to-cyber-gold rounded-lg">
+                    <div class="bg-tech-black px-8 py-6 rounded-lg">
+                        <p class="text-lg font-medium text-white">
+                            低コスト × 最強のセキュリティ × 最大の成果<br>
+                            <span class="text-sm text-slate-400 font-normal mt-2 block">これが、私の流儀（PROTOCOL）です。</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- サービスセクション -->
+    <section id="services" class="py-32">
+        <div class="container mx-auto px-6 max-w-7xl">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-16 reveal">
+                <div>
+                    <h2 class="text-sm font-rajdhani font-bold text-neon-blue tracking-widest mb-2">CORE SERVICES</h2>
+                    <h3 class="text-4xl md:text-5xl font-bold">3 PROTOCOLS</h3>
+                </div>
+                <p class="text-slate-400 max-w-md mt-4 md:mt-0">
+                    あなたのビジネスを加速させる、3つの核心的アプローチ。
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div
+                    class="group glass-panel p-8 rounded-2xl hover:bg-white/5 transition-all duration-500 reveal border-t-2 border-t-transparent hover:border-t-neon-blue">
+                    <div
+                        class="text-6xl font-orbitron font-bold text-white/10 mb-6 group-hover:text-neon-blue/20 transition-colors">
+                        01</div>
+                    <h4 class="text-xl font-bold mb-4 flex items-center gap-3">
+                        <span class="w-2 h-2 bg-neon-blue rounded-full"></span>
+                        デジタル基盤構築
+                    </h4>
+                    <p class="text-sm text-neon-blue font-rajdhani tracking-wider mb-6">GOOGLE WORKSPACE INTEGRATION</p>
+                    <p class="text-slate-400 leading-relaxed mb-6">
+                        FAXや電話、個人のLINEに依存した業務からの脱却。場所を選ばずに仕事ができる「強い組織の基盤」を、低コストで整えます。
+                    </p>
+                    <div class="w-full h-[1px] bg-white/10 group-hover:bg-neon-blue/50 transition-colors"></div>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="group glass-panel p-8 rounded-2xl hover:bg-white/5 transition-all duration-500 reveal border-t-2 border-t-transparent hover:border-t-cyber-gold"
+                    style="transition-delay: 0.1s;">
+                    <div
+                        class="text-6xl font-orbitron font-bold text-white/10 mb-6 group-hover:text-cyber-gold/20 transition-colors">
+                        02</div>
+                    <h4 class="text-xl font-bold mb-4 flex items-center gap-3">
+                        <span class="w-2 h-2 bg-cyber-gold rounded-full"></span>
+                        実務直結AI活用
+                    </h4>
+                    <p class="text-sm text-cyber-gold font-rajdhani tracking-wider mb-6">GENERATIVE AI / GEMINI</p>
+                    <p class="text-slate-400 leading-relaxed mb-6">
+                        ただのチャットではありません。GeminiやNotebookLMを活用し、要約、議事録、アイデア出しを自動化。AIを「優秀な秘書」として実装します。
+                    </p>
+                    <div class="w-full h-[1px] bg-white/10 group-hover:bg-cyber-gold/50 transition-colors"></div>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="group glass-panel p-8 rounded-2xl hover:bg-white/5 transition-all duration-500 reveal border-t-2 border-t-transparent hover:border-t-white"
+                    style="transition-delay: 0.2s;">
+                    <div
+                        class="text-6xl font-orbitron font-bold text-white/10 mb-6 group-hover:text-white/20 transition-colors">
+                        03</div>
+                    <h4 class="text-xl font-bold mb-4 flex items-center gap-3">
+                        <span class="w-2 h-2 bg-white rounded-full"></span>
+                        完全伴走支援
+                    </h4>
+                    <p class="text-sm text-white font-rajdhani tracking-wider mb-6">CONTINUOUS SUPPORT</p>
+                    <p class="text-slate-400 leading-relaxed mb-6">
+                        ツールを入れて終わりではありません。現場の小さなつまづきにも、チャットや訪問で丁寧に寄り添い、「定着」までコミットします。
+                    </p>
+                    <div class="w-full h-[1px] bg-white/10 group-hover:bg-white/50 transition-colors"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- プロフィール -->
+    <section class="py-32 relative">
+        <div class="container mx-auto px-6 max-w-5xl">
+            <div class="glass-panel p-10 md:p-16 rounded-3xl relative overflow-hidden reveal">
+                <!-- 背景装飾 -->
+                <div class="absolute top-0 right-0 w-64 h-64 bg-neon-blue/10 blur-[80px] rounded-full"></div>
+
+                <div class="flex flex-col md:flex-row items-center gap-12 relative z-10">
+                    <div class="md:w-1/3">
+                        <div class="relative w-48 h-48 mx-auto">
+                            <div class="absolute inset-0 border-2 border-neon-blue/30 rounded-full animate-spin-slow"
+                                style="animation-duration: 10s;"></div>
+                            <div class="absolute inset-2 border-2 border-cyber-gold/30 rounded-full animate-spin-slow"
+                                style="animation-duration: 15s; animation-direction: reverse;"></div>
+                            <img src="profile.jpg" alt="Profile"
+                                class="absolute inset-4 w-40 h-40 object-cover rounded-full grayscale hover:grayscale-0 transition-all duration-500">
+                        </div>
+                    </div>
+                    <div class="md:w-2/3 text-center md:text-left">
+                        <h2 class="text-sm font-rajdhani font-bold text-slate-400 tracking-widest mb-2">CONSULTANT</h2>
+                        <h3 class="text-3xl font-bold mb-6">地域密着型 DXコンサルタント</h3>
+                        <p class="text-slate-300 leading-loose mb-6">
+                            私は「導入」をゴールにしません。<br>
+                            <span class="text-white font-bold border-b border-neon-blue">「定着」し「成果が出る」まで、隣を歩きます。</span>
+                        </p>
+                        <p class="text-slate-300 leading-loose">
+                            この街で戦う中小企業や、個人事業主の方々こそが、経済の土台です。
+                            現場の方々が「これなら使える！」と笑顔になるまで、泥臭くサポートする。
+                            それが、私の約束です。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- フッター (CTA) -->
+    <section id="contact" class="py-32 relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-b from-tech-black to-tech-navy"></div>
+        <div class="absolute inset-0 bg-grid-pattern opacity-10"></div>
+
+        <div class="container mx-auto px-6 relative z-10 text-center max-w-4xl">
+            <div class="reveal">
+                <h2
+                    class="text-5xl md:text-7xl font-orbitron font-black mb-8 text-transparent bg-clip-text bg-gradient-to-r from-white via-slate-200 to-slate-500">
+                    READY TO START?
+                </h2>
+                <p class="text-xl text-slate-400 mb-12">
+                    まずは、あなたの会社の「現状」を話すだけでも構いません。<br>
+                    無理な営業は一切いたしません。
+                </p>
+
+                <a href="https://forms.google.com/" target="_blank"
+                    class="group relative inline-flex items-center justify-center px-12 py-6 bg-neon-blue text-white font-rajdhani font-bold text-xl tracking-widest overflow-hidden rounded-sm transition-transform hover:scale-105">
+                    <span class="relative z-10 flex items-center gap-3">
+                        SCHEDULE FREE CONSULTATION
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
+                            stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                        </svg>
+                    </span>
+                    <div
+                        class="absolute inset-0 bg-white transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-300">
+                    </div>
+                    <span
+                        class="absolute inset-0 z-10 flex items-center justify-center text-tech-black opacity-0 group-hover:opacity-100 transition-opacity duration-300 gap-3">
+                        SCHEDULE FREE CONSULTATION
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
+                            stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                        </svg>
+                    </span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- コピーライト -->
+    <footer class="py-8 border-t border-white/5 bg-tech-black">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <img src="logo.png" alt="GROW UP NEXT" class="h-8 w-auto">
+                </div>
+
+                <!-- Social Media Icons -->
+                <div class="flex items-center gap-6">
+                    <a href="https://www.facebook.com/kyo.miyagi" target="_blank" rel="noopener noreferrer"
+                        class="text-slate-500 hover:text-neon-blue transition-colors duration-300"
+                        aria-label="Facebook">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path fill-rule="evenodd"
+                                d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"
+                                clip-rule="evenodd" />
+                        </svg>
+                    </a>
+                    <a href="https://www.instagram.com/growup_next.jp/" target="_blank" rel="noopener noreferrer"
+                        class="text-slate-500 hover:text-neon-blue transition-colors duration-300"
+                        aria-label="Instagram">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path fill-rule="evenodd"
+                                d="M12.315 2c2.43 0 2.784.013 3.808.06 1.064.049 1.791.218 2.427.465a4.902 4.902 0 011.772 1.153 4.902 4.902 0 011.153 1.772c.247.636.416 1.363.465 2.427.048 1.067.06 1.407.06 4.123v.08c0 2.643-.012 2.987-.06 4.043-.049 1.064-.218 1.791-.465 2.427a4.902 4.902 0 01-1.153 1.772 4.902 4.902 0 01-1.772 1.153c-.636.247-1.363.416-2.427.465-1.067.048-1.407.06-4.123.06h-.08c-2.643 0-2.987-.012-4.043-.06-1.064-.049-1.791-.218-2.427-.465a4.902 4.902 0 01-1.772-1.153 4.902 4.902 0 01-1.153-1.772c-.247-.636-.416-1.363-.465-2.427-.047-1.024-.06-1.379-.06-3.808v-.63c0-2.43.013-2.784.06-3.808.049-1.064.218-1.791.465-2.427a4.902 4.902 0 011.153-1.772A4.902 4.902 0 015.45 2.525c.636-.247 1.363-.416 2.427-.465C8.901 2.013 9.256 2 11.685 2h.63zm-.081 1.802h-.468c-2.456 0-2.784.011-3.807.058-.975.045-1.504.207-1.857.344-.467.182-.8.398-1.15.748-.35.35-.566.683-.748 1.15-.137.353-.3.882-.344 1.857-.047 1.023-.058 1.351-.058 3.807v.468c0 2.456.011 2.784.058 3.807.045.975.207 1.504.344 1.857.182.466.399.8.748 1.15.35.35.683.566 1.15.748.353.137.882.3 1.857.344 1.054.048 1.37.058 4.041.058h.08c2.597 0 2.917-.01 3.96-.058.976-.045 1.505-.207 1.858-.344.466-.182.8-.398 1.15-.748.35-.35.566-.683.748-1.15.137-.353.3-.882.344-1.857.048-1.055.058-1.37.058-4.041v-.08c0-2.597-.01-2.917-.058-3.96-.045-.976-.207-1.505-.344-1.858a3.097 3.097 0 00-.748-1.15 3.098 3.098 0 00-1.15-.748c-.353-.137-.882-.3-1.857-.344-1.023-.047-1.351-.058-3.807-.058zM12 6.865a5.135 5.135 0 110 10.27 5.135 5.135 0 010-10.27zm0 1.802a3.333 3.333 0 100 6.666 3.333 3.333 0 000-6.666zm5.338-3.205a1.2 1.2 0 110 2.4 1.2 1.2 0 010-2.4z"
+                                clip-rule="evenodd" />
+                        </svg>
+                    </a>
+                    <a href="https://www.linkedin.com/in/kyo-miyagi/" target="_blank" rel="noopener noreferrer"
+                        class="text-slate-500 hover:text-neon-blue transition-colors duration-300"
+                        aria-label="LinkedIn">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+                        </svg>
+                    </a>
+                </div>
+
+                <!-- Copyright -->
+                <div class="text-xs font-rajdhani text-slate-500 tracking-widest">
+                    © 2025 GROW UP NEXT. ALL RIGHTS RESERVED.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Vanta.js Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.waves.min.js"></script>
+
+    <script>
+        // Vanta.js Initialization
+        document.addEventListener('DOMContentLoaded', () => {
+            try {
+                VANTA.WAVES({
+                    el: "#hero-background",
+                    mouseControls: true,
+                    touchControls: true,
+                    gyroControls: false,
+                    minHeight: 200.00,
+                    minWidth: 200.00,
+                    scale: 1.00,
+                    scaleMobile: 1.00,
+                    color: 0x0B1120, // Tech Navy
+                    shininess: 35.00,
+                    waveHeight: 15.00,
+                    waveSpeed: 0.8,
+                    zoom: 0.75
+                });
+            } catch (e) {
+                console.error("Vanta.js initialization failed:", e);
+            }
+        });
+
+        // スクロールアニメーション
+        document.addEventListener('DOMContentLoaded', () => {
+            const reveals = document.querySelectorAll('.reveal');
+
+            const revealOnScroll = () => {
+                const windowHeight = window.innerHeight;
+                const elementVisible = 100;
+
+                reveals.forEach((reveal) => {
+                    const elementTop = reveal.getBoundingClientRect().top;
+                    if (elementTop < windowHeight - elementVisible) {
+                        reveal.classList.add('active');
+                    }
+                });
+            };
+
+            window.addEventListener('scroll', revealOnScroll);
+            // 初期表示用
+            revealOnScroll();
+        });
+    </script>
+</body>
+
+</html>
